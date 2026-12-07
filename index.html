@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MediFind – Health risk check and nearby hospitals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+
+  <aside class="rail">
+    <a class="brand" href="#">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#F3F7F6"/><path d="M11 6h6v5h5v6h-5v5h-6v-5H6v-6h5z" fill="#0E4F5C"/></svg>
+      MediFind
+    </a>
+
+    <div class="rail-body">
+      <h1>Check your symptoms. Know where to go.</h1>
+      <p class="lede">Answer a few questions and get a quick read on your risk level. If it's high, we show the closest hospitals.</p>
+    </div>
+
+    <div class="live" aria-live="polite">
+      <p class="live-label">Your risk so far</p>
+      <p class="live-value" id="liveValue">Waiting for your answers</p>
+      <div class="meter" aria-hidden="true">
+        <span class="seg s-low"></span><span class="seg s-med"></span><span class="seg s-high"></span>
+        <i class="pin" id="livePin"></i>
+      </div>
+      <div class="meter-scale" aria-hidden="true"><span>Low</span><span>Medium</span><span>High</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <form id="healthForm" novalidate>
+      <fieldset>
+        <legend>About you</legend>
+        <div class="row">
+          <label class="field">Age<input type="number" id="age" min="0" max="120" inputmode="numeric" required><small>years</small></label>
+          <label class="field">Weight<input type="number" id="weight" min="1" max="400" inputmode="decimal" required><small>kg</small></label>
+          <label class="field">Height<input type="number" id="height" min="30" max="260" inputmode="numeric" required><small>cm</small></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>What are you feeling right now?</legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" data-w="2" value="fever"><span>Fever</span></label>
+          <label class="chip"><input type="checkbox" data-w="1" value="headache"><span>Headache</span></label>
+          <label class="chip"><input type="checkbox" data-w="1" value="fatigue"><span>Fatigue</span></label>
+          <label class="chip chip-alert"><input type="checkbox" data-w="5" value="chest"><span>Chest pain</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Do you have any of these conditions?</legend>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" data-w="1" value="diabetes"><span>Diabetes</span></label>
+          <label class="chip"><input type="checkbox" data-w="1" value="hypertension"><span>Hypertension</span></label>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit" class="btn">See my result</button>
+        <button type="button" class="btn-text" id="findBtn">Find hospitals near me</button>
+      </div>
+      <p class="fineprint">MediFind is a screening aid, not a diagnosis. In an emergency, call your local emergency number.</p>
+    </form>
+
+    <section id="result" class="result hidden" tabindex="-1" aria-live="polite"></section>
+
+    <section id="mapSection" class="hidden">
+      <h2>Hospitals within 3 km</h2>
+      <p id="mapStatus" class="status"></p>
+      <div id="map" role="region" aria-label="Map of nearby hospitals"></div>
+      <ol id="hospitalList" class="hlist"></ol>
+    </section>
+  </main>
+
+</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
